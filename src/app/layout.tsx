@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google"; // Using Inter for a clean look
 import "./globals.css";
-import { Toaster } from "@/components/ui/toaster"; // Import Toaster
+import { Toaster } from "@/components/ui/toaster";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+// Using Inter font for a modern, clean aesthetic similar to iOS/Material You
+const inter = Inter({ subsets: ["latin"], variable: '--font-inter' });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
-  title: "Forex Insights", // Update title
-  description: "Visualize and analyze forex market trends", // Update description
+  title: "Forex Flow | ICT & SMC Analysis", // Updated Title
+  description: "Analyze Forex markets using ICT and SMC concepts.", // Updated Description
 };
 
 export default function RootLayout({
@@ -25,11 +19,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${inter.variable} font-sans antialiased`}> {/* Use Inter font */}
         {children}
-        <Toaster /> {/* Add Toaster component */}
+        <Toaster />
       </body>
     </html>
   );

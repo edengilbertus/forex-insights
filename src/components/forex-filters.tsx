@@ -1,8 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { subDays } from "date-fns";
-import { Filter, CalendarDays } from "lucide-react";
+import { CalendarDays, CandlestickChart } from "lucide-react"; // Using CandlestickChart for currency
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -13,8 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DatePicker } from "@/components/ui/date-picker";
-import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker"; // Assuming DatePicker is in ui
 
 // Mock currency pairs - replace with actual data source if available
 const CURRENCY_PAIRS = [
@@ -25,17 +23,21 @@ const CURRENCY_PAIRS = [
   "AUD/USD",
   "USD/CAD",
   "NZD/USD",
+  "EUR/JPY",
+  "GBP/JPY",
+  "EUR/GBP",
 ];
 
 interface ForexFiltersProps {
   currencyPair: string;
-  startDate: Date;
-  endDate: Date;
+  startDate: Date | undefined; // Allow undefined
+  endDate: Date | undefined; // Allow undefined
   onFiltersChange: (filters: {
     currencyPair?: string;
     startDate?: Date;
     endDate?: Date;
   }) => void;
+  disabled?: boolean; // Optional disabled state
 }
 
 export function ForexFilters({
@@ -43,37 +45,42 @@ export function ForexFilters({
   startDate,
   endDate,
   onFiltersChange,
+  disabled = false, // Default to false
 }: ForexFiltersProps) {
   const handleCurrencyChange = (value: string) => {
     onFiltersChange({ currencyPair: value });
   };
 
   const handleStartDateChange = (date: Date | undefined) => {
-    if (date) {
-      onFiltersChange({ startDate: date });
-    }
+    // Allow passing undefined to clear the date if DatePicker supports it
+    onFiltersChange({ startDate: date });
   };
 
   const handleEndDateChange = (date: Date | undefined) => {
-    if (date) {
-      onFiltersChange({ endDate: date });
-    }
+     // Allow passing undefined
+    onFiltersChange({ endDate: date });
   };
 
   return (
-    <Card className="shadow-md">
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-lg font-medium">
-          <Filter className="mr-2 inline-block h-5 w-5 text-primary" />
-          Filter Data
+    <Card className="shadow-lg rounded-xl overflow-hidden"> {/* Enhanced styling */}
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 border-b"> {/* Add border */}
+        <CardTitle className="text-lg font-semibold flex items-center gap-2"> {/* Adjusted font */}
+          <CandlestickChart className="h-5 w-5 text-primary" />
+          Filter Market Data
         </CardTitle>
+        {/* Can add a Refresh button or other actions here */}
       </CardHeader>
-      <CardContent>
-        <div className="grid gap-6 sm:grid-cols-3">
-          <div className="grid gap-2">
-            <Label htmlFor="currency-pair">Currency Pair</Label>
-            <Select value={currencyPair} onValueChange={handleCurrencyChange}>
-              <SelectTrigger id="currency-pair">
+      <CardContent className="pt-4"> {/* Added padding top */}
+        <div className="grid gap-4 md:grid-cols-3 md:gap-6"> {/* Increased gap */}
+          {/* Currency Pair Selector */}
+          <div className="grid gap-1.5"> {/* Reduced gap for label/input */}
+            <Label htmlFor="currency-pair" className="text-sm font-medium">Currency Pair</Label>
+            <Select
+              value={currencyPair}
+              onValueChange={handleCurrencyChange}
+              disabled={disabled}
+             >
+              <SelectTrigger id="currency-pair" className="rounded-md h-10"> {/* Consistent height/rounding */}
                 <SelectValue placeholder="Select Pair" />
               </SelectTrigger>
               <SelectContent>
@@ -85,13 +92,37 @@ export function ForexFilters({
               </SelectContent>
             </Select>
           </div>
-          <div className="grid gap-2">
-            <Label htmlFor="start-date">Start Date</Label>
-            <DatePicker date={startDate} setDate={handleStartDateChange} placeholder="Start Date"/>
+
+          {/* Start Date Picker */}
+          <div className="grid gap-1.5">
+            <Label htmlFor="start-date" className="text-sm font-medium flex items-center gap-1">
+                <CalendarDays className="h-4 w-4 text-muted-foreground"/> Start Date
+            </Label>
+            <DatePicker
+                id="start-date"
+                date={startDate}
+                setDate={handleStartDateChange}
+                placeholder="Select Start Date"
+                disabled={disabled}
+                className="rounded-md h-10" // Consistent styling
+            />
           </div>
-          <div className="grid gap-2">
-            <Label htmlFor="end-date">End Date</Label>
-             <DatePicker date={endDate} setDate={handleEndDateChange} placeholder="End Date"/>
+
+           {/* End Date Picker */}
+          <div className="grid gap-1.5">
+            <Label htmlFor="end-date" className="text-sm font-medium flex items-center gap-1">
+                <CalendarDays className="h-4 w-4 text-muted-foreground"/> End Date
+            </Label>
+             <DatePicker
+                id="end-date"
+                date={endDate}
+                setDate={handleEndDateChange}
+                placeholder="Select End Date"
+                disabled={disabled}
+                className="rounded-md h-10" // Consistent styling
+                // Optionally disable dates before startDate
+                // disabled={(date) => startDate ? date < startDate : false}
+             />
           </div>
         </div>
       </CardContent>

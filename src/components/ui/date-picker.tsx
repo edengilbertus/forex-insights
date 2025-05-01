@@ -14,23 +14,27 @@ import {
 } from "@/components/ui/popover"
 
 interface DatePickerProps {
+  id?: string; // Add id prop
   date: Date | undefined;
   setDate: (date: Date | undefined) => void;
   placeholder?: string;
   className?: string;
+  disabled?: boolean; // Add disabled prop
 }
 
-export function DatePicker({ date, setDate, placeholder = "Pick a date", className }: DatePickerProps) {
+export function DatePicker({ id, date, setDate, placeholder = "Pick a date", className, disabled = false }: DatePickerProps) {
   return (
     <Popover>
-      <PopoverTrigger asChild>
+      <PopoverTrigger asChild disabled={disabled}>
         <Button
+          id={id} // Assign id to the button
           variant={"outline"}
           className={cn(
             "w-full justify-start text-left font-normal",
             !date && "text-muted-foreground",
             className
           )}
+          disabled={disabled} // Pass disabled state to button
         >
           <CalendarIcon className="mr-2 h-4 w-4" />
           {date ? format(date, "PPP") : <span>{placeholder}</span>}
@@ -42,6 +46,9 @@ export function DatePicker({ date, setDate, placeholder = "Pick a date", classNa
           selected={date}
           onSelect={setDate}
           initialFocus
+          disabled={disabled} // Pass disabled state to calendar
+          // Example: Disable past dates
+          // disabled={(day) => day < new Date() || disabled}
         />
       </PopoverContent>
     </Popover>

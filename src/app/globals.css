@@ -3,79 +3,80 @@
 @tailwind utilities;
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 
 @layer base {
   :root {
-    --background: 0 0% 96%; /* Lighter gray background */
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --background: 240 10% 98%; /* Very light gray, almost white */
+    --foreground: 240 6% 10%; /* Dark Gray */
+    --card: 0 0% 100%; /* White cards */
+    --card-foreground: 240 6% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 235 63% 30%; /* Dark Blue */
-    --primary-foreground: 0 0% 98%; /* White text on dark blue */
-    --secondary: 0 0% 88%; /* Light Gray */
-    --secondary-foreground: 235 63% 30%; /* Dark Blue text on light gray */
-    --muted: 0 0% 90%; /* Slightly darker gray for muted */
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 187 100% 42%; /* Teal */
-    --accent-foreground: 0 0% 98%; /* White text on teal */
-    --destructive: 0 84.2% 60.2%;
+    --popover-foreground: 240 6% 10%;
+    --primary: 217 91% 60%; /* Brighter Blue */
+    --primary-foreground: 0 0% 98%; /* White text on blue */
+    --secondary: 240 5% 94%; /* Lighter Gray */
+    --secondary-foreground: 240 6% 10%; /* Dark Gray text on light gray */
+    --muted: 240 5% 90%; /* Slightly darker gray for muted */
+    --muted-foreground: 240 4% 46%; /* Dimmer text */
+    --accent: 340 82% 58%; /* Vibrant Pink/Rose */
+    --accent-foreground: 0 0% 98%; /* White text on accent */
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 88%; /* Light Gray */
-    --input: 0 0% 88%; /* Light Gray */
-    --ring: 187 100% 42%; /* Teal for focus rings */
-    --chart-1: 235 63% 30%; /* Dark Blue */
-    --chart-2: 187 100% 42%; /* Teal */
-    --chart-3: 210 40% 50%; /* A lighter blue */
-    --chart-4: 30 80% 55%; /* Orange */
-    --chart-5: 160 60% 45%; /* Green */
-    --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
+    --border: 240 6% 90%; /* Lighter border */
+    --input: 240 6% 90%; /* Lighter input background */
+    --ring: 217 91% 60%; /* Blue for focus rings */
+    --chart-1: 217 91% 60%; /* Blue */
+    --chart-2: 340 82% 58%; /* Pink/Rose */
+    --chart-3: 160 70% 50%; /* Teal/Green */
+    --chart-4: 35 92% 60%; /* Orange */
+    --chart-5: 260 85% 65%; /* Purple */
+    --radius: 0.75rem; /* Increased border radius */
+    --sidebar-background: 240 10% 98%;
+    --sidebar-foreground: 240 6% 10%;
+    --sidebar-primary: 217 91% 60%;
     --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 240 5% 94%;
+    --sidebar-accent-foreground: 240 6% 10%;
+    --sidebar-border: 240 6% 90%;
+    --sidebar-ring: 217 91% 60%;
   }
+
   .dark {
-    /* Define dark theme colors if needed, maintaining consistency */
-    --background: 235 20% 11%; /* Darker blue-gray */
-    --foreground: 0 0% 98%;
-    --card: 235 20% 15%; /* Slightly lighter card background */
+    --background: 240 6% 10%; /* Dark background */
+    --foreground: 0 0% 98%; /* Light text */
+    --card: 240 4% 14%; /* Darker card */
     --card-foreground: 0 0% 98%;
-    --popover: 235 20% 11%;
+    --popover: 240 6% 10%;
     --popover-foreground: 0 0% 98%;
-    --primary: 235 70% 60%; /* Lighter Blue for dark mode */
-    --primary-foreground: 235 20% 11%; /* Dark text on lighter blue */
-    --secondary: 0 0% 20%; /* Dark Gray */
-    --secondary-foreground: 0 0% 98%; /* White text on dark gray */
-    --muted: 0 0% 25%; /* Slightly lighter muted gray */
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 187 80% 55%; /* Brighter Teal */
-    --accent-foreground: 235 20% 11%; /* Dark text on teal */
-    --destructive: 0 62.8% 50.6%; /* Adjusted destructive */
+    --primary: 217 91% 65%; /* Slightly brighter blue for dark mode */
+    --primary-foreground: 240 6% 10%; /* Dark text on primary */
+    --secondary: 240 4% 18%; /* Darker Gray */
+    --secondary-foreground: 0 0% 98%; /* Light text on secondary */
+    --muted: 240 4% 22%; /* Slightly lighter muted gray */
+    --muted-foreground: 240 4% 65%;
+    --accent: 340 90% 68%; /* Brighter Pink/Rose */
+    --accent-foreground: 240 6% 10%; /* Dark text on accent */
+    --destructive: 0 70% 55%; /* Adjusted destructive */
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 25%; /* Dark Gray */
-    --input: 0 0% 25%; /* Dark Gray */
-    --ring: 187 80% 55%; /* Brighter Teal */
-    --chart-1: 235 70% 60%; /* Lighter Blue */
-    --chart-2: 187 80% 55%; /* Brighter Teal */
-    --chart-3: 210 50% 70%; /* A lighter blue */
-    --chart-4: 35 90% 65%; /* Brighter Orange */
-    --chart-5: 150 70% 55%; /* Brighter Green */
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 240 4% 22%; /* Darker border */
+    --input: 240 4% 18%; /* Darker input background */
+    --ring: 217 91% 65%; /* Brighter blue ring */
+    --chart-1: 217 91% 65%;
+    --chart-2: 340 90% 68%;
+    --chart-3: 160 75% 55%;
+    --chart-4: 35 95% 65%;
+    --chart-5: 260 90% 70%;
+    --radius: 0.75rem; /* Consistent increased radius */
+    --sidebar-background: 240 6% 10%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 217 91% 65%;
+    --sidebar-primary-foreground: 240 6% 10%;
+    --sidebar-accent: 240 4% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 4% 22%;
+    --sidebar-ring: 217 91% 65%;
   }
 }
 
@@ -86,4 +87,9 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Add subtle transition for color changes */
+:root, .dark {
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
